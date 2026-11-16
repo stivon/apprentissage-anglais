@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Répète après moi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow working column — status, the current sentence card with its controls, then the full list. */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --ink:#14202b; --muted:#56616d; --line:#d9dee4;
+  --accent:#1d4ed8; --accent-ink:#ffffff; --accent-soft:#e3eafc;
+  --good:#17703f; --good-bg:#e2f2e8; --bad:#a8401a; --bad-bg:#fae7de; --warn:#7a5200; --warn-bg:#f8eed6;
+  --font-display:"Literata", Georgia, "Times New Roman", serif;
+  --font-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161d; --surface:#18212b; --ink:#e8edf2; --muted:#9aa6b2; --line:#2a3541;
+    --accent:#7ea2ff; --accent-ink:#0d1524; --accent-soft:#1f2c47;
+    --good:#6fd39b; --good-bg:#16301f; --bad:#ff9f7a; --bad-bg:#3a2016; --warn:#f2c96b; --warn-bg:#352a12;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161d; --surface:#18212b; --ink:#e8edf2; --muted:#9aa6b2; --line:#2a3541;
+  --accent:#7ea2ff; --accent-ink:#0d1524; --accent-soft:#1f2c47;
+  --good:#6fd39b; --good-bg:#16301f; --bad:#ff9f7a; --bad-bg:#3a2016; --warn:#f2c96b; --warn-bg:#352a12;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-direction:column;gap:8px}
+h1{font-family:var(--font-display);font-weight:600;font-size:1.9rem;line-height:1.15;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.92rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 14px;font-size:.92rem}
+.status.mic{background:var(--good-bg);color:var(--good)}
+.status.self{background:var(--warn-bg);color:var(--warn)}
+.status strong{font-weight:600}
+.levels{display:flex;flex-direction:column;gap:10px}
+.level{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:baseline}
+.level[hidden]{display:none}
+.lvl-label{color:var(--muted);font-size:.85rem;font-weight:500}
+.chip small{opacity:.7;font-variant-numeric:tabular-nums;margin-left:6px}
+.chip[disabled]{opacity:.45;cursor:default}
+.loaderr{background:var(--bad-bg);color:var(--bad);border-radius:10px;padding:12px 14px}
+@media (max-width:420px){ .level{grid-template-columns:1fr;gap:4px} }
+.progress{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.92rem}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar > i{display:block;height:100%;width:0;background:var(--good);transition:width .3s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:16px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--muted);font-size:.88rem;font-variant-numeric:tabular-nums}
+.key{background:var(--accent-soft);color:var(--accent);border-radius:6px;padding:2px 8px;font-weight:500}
+.done-pill{background:var(--good-bg);color:var(--good);border-radius:6px;padding:2px 8px;font-weight:500}
+.sentence{font-family:var(--font-display);font-weight:500;font-size:1.6rem;line-height:1.3;margin:0;text-wrap:balance;min-height:2.1em}
+.sentence.hidden{color:transparent;text-shadow:0 0 14px var(--muted);user-select:none}
+.fr{color:var(--muted);margin:-6px 0 0;font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button.b{font:inherit;font-weight:500;border-radius:10px;padding:11px 18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button.b:hover{border-color:var(--muted)}
+button.b.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.b.good{background:var(--good-bg);border-color:transparent;color:var(--good)}
+button.b.bad{background:var(--bad-bg);border-color:transparent;color:var(--bad)}
+button.b[disabled]{opacity:.5;cursor:default}
+button.b.listening{background:var(--bad);border-color:var(--bad);color:#fff}
+button:focus-visible,select:focus-visible,.chip:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+svg{width:18px;height:18px;flex:none}
+.feedback{border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.feedback.ok{background:var(--good-bg)}
+.feedback.ko{background:var(--bad-bg)}
+.feedback.info{background:var(--bg)}
+.feedback .title{font-weight:600}
+.feedback.ok .title{color:var(--good)} .feedback.ko .title{color:var(--bad)}
+.words{display:flex;flex-wrap:wrap;gap:6px 6px;font-size:1.05rem}
+.w{padding:1px 6px;border-radius:5px}
+.w.ok{color:var(--good)}
+.w.miss{background:var(--bad);color:#fff}
+.w.soft{color:var(--muted)}
+.heard{color:var(--muted);font-size:.92rem}
+.toggles{display:flex;flex-wrap:wrap;gap:16px;font-size:.92rem;color:var(--muted)}
+.toggles label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+select{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 8px;max-width:100%}
+.handsfree{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+.handsfree p{margin:0;color:var(--muted);font-size:.9rem;max-width:44ch}
+h2{font-family:var(--font-display);font-weight:600;font-size:1.2rem;margin:0}
+ol.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+ol.list li{border-top:1px solid var(--line)}
+ol.list li:first-child{border-top:0}
+ol.list button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:baseline;padding:10px 14px;cursor:pointer}
+ol.list button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+ol.list button:hover{background:var(--bg)}
+ol.list li.current button{background:var(--accent-soft)}
+.num{color:var(--muted);font-variant-numeric:tabular-nums;font-size:.88rem}
+.dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--line);align-self:center}
+.dot.v{background:var(--good);border-color:var(--good)}
+.help{color:var(--muted);font-size:.9rem;display:flex;flex-direction:column;gap:6px}
+.help p{margin:0;max-width:68ch}
+.link{all:unset;color:var(--accent);cursor:pointer;text-decoration:underline;font-size:.9rem}
+@media (max-width:420px){ .sentence{font-size:1.35rem} button.b{padding:10px 14px} }
+@media (prefers-reduced-motion: reduce){ .bar > i{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Répète après moi</h1>
+    <p class="sub">Écoute la phrase, répète-la à voix haute, puis passe à la suivante. Les phrases viennent de tes séances d'anglais.</p>
+  </header>
+
+  <nav class="levels" aria-label="Choisir les phrases">
+    <div class="level"><span class="lvl-label">Phase</span><div class="row" id="rowPhase" role="group" aria-label="Phase"></div></div>
+    <div class="level" id="levelWeek"><span class="lvl-label">Semaine</span><div class="row" id="rowWeek" role="group" aria-label="Semaine"></div></div>
+    <div class="level" id="levelLesson"><span class="lvl-label">Séance</span><div class="row" id="rowLesson" role="group" aria-label="Séance"></div></div>
+  </nav>
+  <div class="row"><span class="progress" id="progressText">0 / 0 validées</span></div>
+  <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <div class="status" id="status"></div>
+
+  <section class="card" aria-live="polite">
+    <div class="meta">
+      <span id="pos">Phrase 1 / 1</span><span>·</span><span id="where"></span>
+      <span class="key" id="key"></span>
+      <span class="done-pill" id="donePill" hidden>Validée</span>
+    </div>
+    <p class="sentence" id="sentence"></p>
+    <p class="fr" id="fr"></p>
+
+    <div class="btns">
+      <button class="b primary" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button>
+      <button class="b" id="slow">Écouter lentement</button>
+      <button class="b" id="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Répéter au micro</span></button>
+      <button class="b good" id="selfOk" hidden>Je l'ai bien dite</button>
+      <button class="b bad" id="selfKo" hidden>À refaire</button>
+    </div>
+
+    <div class="feedback info" id="feedback">
+      <span class="title" id="fbTitle">Clique sur « Écouter », puis répète la phrase.</span>
+      <div class="words" id="fbWords"></div>
+      <span class="heard" id="fbHeard"></span>
+      <div class="btns" id="fbActions" hidden>
+        <button class="b" id="retry">Réessayer</button>
+        <button class="b good" id="forceOk">Valider quand même</button>
+      </div>
+    </div>
+
+    <div class="btns">
+      <button class="b" id="prev">Précédente</button>
+      <button class="b" id="next">Suivante</button>
+    </div>
+
+    <div class="toggles">
+      <label><input type="checkbox" id="hideText"> Cacher la phrase (écoute seule)</label>
+      <label><input type="checkbox" id="showFr" checked> Afficher la traduction</label>
+      <label for="voice">Voix <select id="voice"><option value="">Voix anglaise par défaut</option></select></label>
+    </div>
+
+    <div class="handsfree" id="hfBox">
+      <p><strong>Mode mains libres</strong> : la page lit la phrase, t'écoute, te dit si c'est bon et enchaîne. Trois essais maximum par phrase.</p>
+      <button class="b primary" id="hf">Lancer le mode mains libres</button>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <div class="row"><h2>Phrases de la sélection</h2><button class="link" id="reset" style="margin-left:auto">Remettre la progression à zéro</button></div>
+    <ol class="list" id="list"></ol>
+  </section>
+
+  <section class="help">
+    <h2>Mode d'emploi</h2>
+    <p><strong>Vérification au micro</strong> : ouvre la page dans Chrome (sur Netlify, ou en local avec <code>npx serve</code>). Accepte l'accès au micro : la page transcrit ce que tu dis et vérifie chaque mot.</p>
+    <p><strong>Nouvelles phrases</strong> : elles sont ajoutées après chaque séance dans <code>phrases.json</code>, rangées par phase, semaine et séance. Ta progression est gardée dans ce navigateur.</p>
+    <p><strong>Sans micro</strong> (navigateur qui ne le permet pas, ou accès refusé) : écoute, répète, puis indique toi-même si tu l'as bien dite.</p>
+    <p>La page vérifie les mots que tu prononces, pas ton accent : si elle comprend ta phrase, un anglophone la comprendra aussi. Les noms propres (CMI, GTM, TagCommander, Avoriaz, JavaScript) ne sont pas comptés.</p>
+  </section>
+</div>
+
+<script>
+let DB = null;      // contenu de phrases.json
+let ALL = [];       // toutes les phrases, avec leur phase / semaine / séance
+const SOFT = new Set(["cmi","avoriaz","tagcommander","gtm","javascript"]);
+const NUM = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"];
+const $ = id => document.getElementById(id);
+
+/* ---------- storage (light convenience only) ---------- */
+const store = {
+  get(k, def){ try{ const v = localStorage.getItem("rpm:"+k); return v===null?def:JSON.parse(v); }catch(e){ return def; } },
+  set(k, v){ try{ localStorage.setItem("rpm:"+k, JSON.stringify(v)); }catch(e){} }
+};
+
+const state = {
+  sel: store.get("sel", null),
+  validated: new Set(store.get("validated",[])),
+  pos: 0, attempts: 0, handsFree: false, listening: false,
+  hide: store.get("hide",false), showFr: store.get("showFr",true),
+  voiceURI: store.get("voice",""),
+  mode: "mic"
+};
+
+/* ---------- text normalisation & scoring ---------- */
+function norm(text){
+  let s = text.toLowerCase().replace(/[’‘]/g,"'");
+  s = s.replace(/\bweek[\s-]end\b/g,"weekend").replace(/\btag\s+commander\b/g,"tagcommander")
+       .replace(/\bjava\s+script\b/g,"javascript").replace(/\bc\.?\s?m\.?\s?i\b/g,"cmi").replace(/\bg\.?\s?t\.?\s?m\b/g,"gtm");
+  s = s.replace(/\bwon't\b/g,"will not").replace(/\bcan't\b/g,"can not").replace(/\bcannot\b/g,"can not")
+       .replace(/n't\b/g," not").replace(/'ve\b/g," have").replace(/'ll\b/g," will")
+       .replace(/'re\b/g," are").replace(/'m\b/g," am").replace(/'d\b/g," would");
+  s = s.replace(/[^a-z0-9'\s]/g," ");
+  return s.split(/\s+/).filter(Boolean).map(t=>{
+    t = t.replace(/^'+|'+$/g,"");
+    if(/^\d+$/.test(t) && +t <= 20) return NUM[+t];
+    return t;
+  }).filter(Boolean);
+}
+function lcsMatch(a,b){
+  const m=a.length,n=b.length,dp=Array.from({length:m+1},()=>new Array(n+1).fill(0));
+  for(let i=m-1;i>=0;i--) for(let j=n-1;j>=0;j--)
+    dp[i][j] = a[i]===b[j] ? dp[i+1][j+1]+1 : Math.max(dp[i+1][j],dp[i][j+1]);
+  const hit=new Array(m).fill(false); let i=0,j=0;
+  while(i<m&&j<n){ if(a[i]===b[j]){hit[i]=true;i++;j++;} else if(dp[i+1][j]>=dp[i][j+1]) i++; else j++; }
+  return hit;
+}
+function evaluate(expected, alternatives){
+  const words = expected.split(/\s+/).map(w=>({text:w, toks:norm(w)}));
+  const flat=[], owner=[];
+  words.forEach((w,wi)=>w.toks.forEach(t=>{flat.push(t);owner.push(wi);}));
+  let best=null;
+  for(const alt of alternatives){
+    const hit = lcsMatch(flat, norm(alt));
+    const status = words.map((w,wi)=>{
+      const idx = flat.map((_,k)=>k).filter(k=>owner[k]===wi);
+      if(idx.length && idx.every(k=>SOFT.has(flat[k]))) return "soft";
+      return idx.every(k=>hit[k]||SOFT.has(flat[k])) ? "ok" : "miss";
+    });
+    const missing = status.filter(s=>s==="miss").length;
+    if(!best || missing < best.missing) best = {status, missing, heard:alt};
+  }
+  best.words = words.map((w,i)=>({text:w.text, status:best.status[i]}));
+  return best;
+}
+
+/* ---------- speech synthesis ---------- */
+const synth = window.speechSynthesis || null;
+let voices = [];
+function loadVoices(){
+  if(!synth) return;
+  voices = synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  const sel = $("voice"); const keep = state.voiceURI;
+  sel.innerHTML = '<option value="">Voix anglaise par défaut</option>';
+  voices.forEach(v=>{ const o=document.createElement("option"); o.value=v.voiceURI; o.textContent=`${v.name} (${v.lang})`; sel.appendChild(o); });
+  sel.value = voices.some(v=>v.voiceURI===keep) ? keep : "";
+}
+function pickVoice(){
+  if(state.voiceURI){ const v=voices.find(v=>v.voiceURI===state.voiceURI); if(v) return v; }
+  const pref=[/Google US English/i,/Google UK English Female/i,/Samantha/i,/Daniel/i,/Microsoft (Aria|Jenny|Guy)/i];
+  for(const p of pref){ const v=voices.find(v=>p.test(v.name)); if(v) return v; }
+  return voices.find(v=>/en-US/i.test(v.lang)) || voices[0] || null;
+}
+function speak(text, rate=0.95){
+  return new Promise(resolve=>{
+    if(!synth){ resolve(); return; }
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const v = pickVoice(); if(v){ u.voice=v; u.lang=v.lang; } else u.lang="en-US";
+    u.rate = rate;
+    let done=false; const fin=()=>{ if(!done){done=true;resolve();} };
+    u.onend=fin; u.onerror=fin;
+    setTimeout(fin, 1500 + text.length*120/rate);
+    synth.speak(u);
+  });
+}
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+
+/* ---------- speech recognition ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function micPolicyAllowed(){
+  try{ if(document.featurePolicy && typeof document.featurePolicy.allowsFeature==="function") return document.featurePolicy.allowsFeature("microphone"); }catch(e){}
+  try{ if(document.permissionsPolicy && typeof document.permissionsPolicy.allowsFeature==="function") return document.permissionsPolicy.allowsFeature("microphone"); }catch(e){}
+  return true;
+}
+function recognize(){
+  return new Promise((resolve,reject)=>{
+    const r = new SR();
+    const v = pickVoice();
+    r.lang = v && /en-GB/i.test(v.lang) ? "en-GB" : "en-US";
+    r.interimResults=false; r.maxAlternatives=5; r.continuous=false;
+    let settled=false;
+    r.onresult = e=>{ if(settled) return; settled=true; resolve(Array.from(e.results[0]).map(a=>a.transcript)); };
+    r.onerror = e=>{ if(settled) return; settled=true; reject(e.error||"error"); };
+    r.onend = ()=>{ if(!settled){ settled=true; resolve([]); } };
+    try{ r.start(); }catch(err){ settled=true; reject("start-failed"); }
+  });
+}
+
+/* ---------- rendering ---------- */
+function flatten(db){
+  const out=[];
+  db.phases.forEach(p=>p.weeks.forEach(w=>w.lessons.forEach(l=>l.phrases.forEach(x=>out.push({...x, phase:p, week:w, lesson:l})))));
+  return out;
+}
+function inSel(x, sel){
+  if(sel.phase!=="all" && x.phase.id!==sel.phase) return false;
+  if(sel.week!=="all" && x.week.id!==sel.week) return false;
+  if(sel.lesson!=="all" && x.lesson.id!==sel.lesson) return false;
+  return true;
+}
+function items(){ return ALL.filter(x=>inSel(x,state.sel)); }
+function count(filterFn){ const list=ALL.filter(filterFn); return {n:list.length, v:list.filter(x=>state.validated.has(x.id)).length}; }
+function latestSel(){
+  const last = ALL[ALL.length-1];
+  return last ? {phase:last.phase.id, week:last.week.id, lesson:last.lesson.id} : {phase:"all",week:"all",lesson:"all"};
+}
+function validSel(sel){
+  if(!sel || typeof sel!=="object") return false;
+  return ALL.some(x=>inSel(x,{phase:sel.phase||"all",week:sel.week||"all",lesson:sel.lesson||"all"}));
+}
+function setSel(sel){ stopHF(); state.sel=sel; store.set("sel",sel); state.pos=0; state.attempts=0; clearFeedback(); render(); }
+function pad(n){ return String(n).padStart(2,"0"); }
+function chip(label, active, onClick, c, disabled){
+  const b=document.createElement("button"); b.className="chip"; b.type="button";
+  b.setAttribute("aria-pressed", String(active)); b.textContent=label;
+  if(c){ const sm=document.createElement("small"); sm.textContent=`${c.v}/${c.n}`; b.appendChild(sm); }
+  if(disabled){ b.disabled=true; b.title="Pas encore commencée"; } else b.addEventListener("click", onClick);
+  return b;
+}
+function renderLevels(){
+  const sel=state.sel;
+  const rp=$("rowPhase"); rp.innerHTML="";
+  rp.appendChild(chip("Tout", sel.phase==="all", ()=>setSel({phase:"all",week:"all",lesson:"all"}), count(()=>true)));
+  DB.phases.forEach(p=>{
+    const c=count(x=>x.phase.id===p.id);
+    rp.appendChild(chip(`P${p.number} · ${p.title}`, sel.phase===p.id, ()=>setSel({phase:p.id,week:"all",lesson:"all"}), c.n?c:null, !c.n));
+  });
+  const phase = DB.phases.find(p=>p.id===sel.phase);
+  $("levelWeek").hidden = !phase;
+  const rw=$("rowWeek"); rw.innerHTML="";
+  if(phase){
+    rw.appendChild(chip("Toute la phase", sel.week==="all", ()=>setSel({phase:phase.id,week:"all",lesson:"all"}), count(x=>x.phase.id===phase.id)));
+    phase.weeks.forEach(w=>rw.appendChild(chip(`Semaine ${pad(w.number)}`, sel.week===w.id, ()=>setSel({phase:phase.id,week:w.id,lesson:"all"}), count(x=>x.week.id===w.id))));
+  }
+  const week = phase && phase.weeks.find(w=>w.id===sel.week);
+  $("levelLesson").hidden = !week;
+  const rl=$("rowLesson"); rl.innerHTML="";
+  if(week){
+    rl.appendChild(chip("Toute la semaine", sel.lesson==="all", ()=>setSel({phase:phase.id,week:week.id,lesson:"all"}), count(x=>x.week.id===week.id)));
+    week.lessons.forEach(l=>{ const b=chip(`Séance ${l.seance}`, sel.lesson===l.id, ()=>setSel({phase:phase.id,week:week.id,lesson:l.id}), count(x=>x.lesson.id===l.id)); b.title=l.title; rl.appendChild(b); });
+  }
+}
+function current(){ return items()[state.pos]; }
+
+function setMode(mode, reason){
+  state.mode = mode;
+  const st = $("status");
+  if(mode==="mic"){
+    st.className="status mic";
+    st.innerHTML="<span><strong>Micro prêt.</strong> Clique sur « Répéter au micro » : la page vérifie chaque mot que tu prononces.</span>";
+  }else{
+    st.className="status self";
+    st.innerHTML=`<span><strong>Micro indisponible ici${reason?" ("+reason+")":""}.</strong> Écoute, répète, puis valide toi-même. Pour la vérification au micro, ouvre le fichier HTML dans Chrome (voir le mode d'emploi en bas).</span>`;
+    state.handsFree=false;
+  }
+  $("rec").hidden = mode!=="mic";
+  $("selfOk").hidden = mode==="mic";
+  $("selfKo").hidden = mode==="mic";
+  $("hfBox").hidden = mode!=="mic";
+  renderHF();
+}
+
+function render(){
+  const list = items();
+  if(state.pos >= list.length) state.pos = 0;
+  const d = current();
+  renderLevels();
+  $("pos").textContent = `Phrase ${state.pos+1} / ${list.length}`;
+  $("where").textContent = `P${d.phase.number} · Semaine ${pad(d.week.number)} · Séance ${d.lesson.seance}`;
+  $("where").title = d.lesson.title;
+  $("key").textContent = d.key;
+  $("donePill").hidden = !state.validated.has(d.id);
+  const sEl = $("sentence"); sEl.textContent = d.en; sEl.classList.toggle("hidden", state.hide);
+  sEl.setAttribute("aria-hidden", state.hide ? "true" : "false");
+  $("fr").textContent = d.fr; $("fr").hidden = !state.showFr;
+  $("hideText").checked = state.hide; $("showFr").checked = state.showFr;
+  $("prev").disabled = list.length<2; $("next").disabled = list.length<2;
+  const v = list.filter(x=>state.validated.has(x.id)).length;
+  $("progressText").textContent = `${v} / ${list.length} validées`;
+  $("progressBar").style.width = (list.length? v/list.length*100 : 0) + "%";
+  const ol = $("list"); ol.innerHTML="";
+  list.forEach((x,i)=>{
+    const li=document.createElement("li"); if(i===state.pos) li.className="current";
+    const b=document.createElement("button");
+    b.innerHTML=`<span class="num">${i+1}</span><span></span><span class="dot${state.validated.has(x.id)?" v":""}" title="${state.validated.has(x.id)?"Validée":"Pas encore validée"}"></span>`;
+    b.children[1].textContent = x.en;
+    b.addEventListener("click",()=>{ stopHF(); state.pos=i; state.attempts=0; clearFeedback(); render(); });
+    li.appendChild(b); ol.appendChild(li);
+  });
+}
+function clearFeedback(){
+  const fb=$("feedback"); fb.className="feedback info";
+  $("fbTitle").textContent = state.mode==="mic" ? "Clique sur « Écouter », puis répète la phrase au micro." : "Clique sur « Écouter », répète la phrase à voix haute, puis valide.";
+  $("fbWords").innerHTML=""; $("fbHeard").textContent=""; $("fbActions").hidden=true;
+}
+function showInfo(msg){ const fb=$("feedback"); fb.className="feedback info"; $("fbTitle").textContent=msg; $("fbWords").innerHTML=""; $("fbHeard").textContent=""; $("fbActions").hidden=true; }
+function showResult(ev){
+  const fb=$("feedback");
+  const ok = ev.missing===0;
+  fb.className = "feedback " + (ok?"ok":"ko");
+  $("fbTitle").textContent = ok ? "Validé : tous les mots sont là." : (ev.missing===1 ? "Presque : un mot n'a pas été reconnu." : `${ev.missing} mots n'ont pas été reconnus.`);
+  const wrap=$("fbWords"); wrap.innerHTML="";
+  ev.words.forEach(w=>{ const s=document.createElement("span"); s.className="w "+w.status; s.textContent=w.text; if(w.status==="miss") s.title="Mot manquant ou mal reconnu"; wrap.appendChild(s); });
+  $("fbHeard").textContent = ev.heard ? `Entendu : « ${ev.heard} »` : "";
+  $("fbActions").hidden = ok || state.handsFree;
+}
+function markValidated(d){ state.validated.add(d.id); store.set("validated",[...state.validated]); }
+function go(delta){
+  const n=items().length; state.pos=(state.pos+delta+n)%n; state.attempts=0; clearFeedback(); render();
+}
+
+/* ---------- actions ---------- */
+async function doRecord(){
+  if(state.listening) return;
+  const d=current();
+  state.listening=true; const btn=$("rec"); btn.classList.add("listening"); btn.querySelector("span").textContent="J'écoute…";
+  showInfo("Parle maintenant…");
+  let alts=null, err=null;
+  try{ alts = await recognize(); }catch(e){ err=e; }
+  state.listening=false; btn.classList.remove("listening"); btn.querySelector("span").textContent="Répéter au micro";
+  if(err){
+    if(["not-allowed","service-not-allowed","audio-capture","start-failed"].includes(err)){ setMode("self","accès refusé"); clearFeedback(); return null; }
+    showInfo(err==="no-speech" ? "Je n'ai rien entendu. Réessaie en parlant un peu plus fort." : (err==="network" ? "La reconnaissance vocale a besoin d'Internet. Vérifie ta connexion." : "La reconnaissance a échoué. Réessaie."));
+    return null;
+  }
+  if(!alts.length){ showInfo("Je n'ai rien entendu. Réessaie en parlant un peu plus fort."); return null; }
+  const ev = evaluate(d.en, alts);
+  showResult(ev);
+  if(ev.missing===0){ markValidated(d); render(); }
+  return ev;
+}
+
+function renderHF(){ $("hf").textContent = state.handsFree ? "Arrêter le mode mains libres" : "Lancer le mode mains libres"; }
+function stopHF(){ if(state.handsFree){ state.handsFree=false; renderHF(); if(synth) synth.cancel(); } }
+async function runHF(){
+  state.handsFree=true; renderHF();
+  while(state.handsFree && state.mode==="mic"){
+    const d=current();
+    await speak(d.en);
+    if(!state.handsFree) break;
+    await sleep(200);
+    const ev = await doRecord();
+    if(!state.handsFree || state.mode!=="mic") break;
+    if(ev && ev.missing===0){
+      await speak("Well done!", 1);
+      state.attempts=0;
+      if(state.pos===items().length-1){ await speak("You have finished the list.", 1); stopHF(); break; }
+      await sleep(300); go(1);
+    }else{
+      state.attempts++;
+      if(state.attempts>=3){
+        await speak("Let's move on.", 1); state.attempts=0;
+        if(state.pos===items().length-1){ stopHF(); break; }
+        go(1);
+      }else{
+        await speak("Try again.", 1);
+      }
+    }
+    await sleep(300);
+  }
+  renderHF();
+}
+
+$("play").addEventListener("click",()=>{ stopHF(); speak(current().en); });
+$("slow").addEventListener("click",()=>{ stopHF(); speak(current().en, 0.65); });
+$("rec").addEventListener("click",()=>{ stopHF(); doRecord(); });
+$("retry").addEventListener("click",async()=>{ await speak(current().en); doRecord(); });
+$("forceOk").addEventListener("click",()=>{ markValidated(current()); $("fbActions").hidden=true; $("fbTitle").textContent="Validée."; render(); });
+$("selfOk").addEventListener("click",()=>{ markValidated(current()); render(); go(1); });
+$("selfKo").addEventListener("click",()=>{ showInfo("Réécoute-la lentement, puis réessaie."); speak(current().en,0.65); });
+$("prev").addEventListener("click",()=>{ stopHF(); go(-1); });
+$("next").addEventListener("click",()=>{ stopHF(); go(1); });
+$("hf").addEventListener("click",()=>{ if(state.handsFree) stopHF(); else runHF(); });
+$("hideText").addEventListener("change",e=>{ state.hide=e.target.checked; store.set("hide",state.hide); render(); });
+$("showFr").addEventListener("change",e=>{ state.showFr=e.target.checked; store.set("showFr",state.showFr); render(); });
+$("voice").addEventListener("change",e=>{ state.voiceURI=e.target.value; store.set("voice",state.voiceURI); });
+$("reset").addEventListener("click",()=>{ state.validated.clear(); store.set("validated",[]); render(); });
+
+if(synth){ loadVoices(); if("onvoiceschanged" in synth) synth.onvoiceschanged = loadVoices; }
+else { $("play").disabled=true; $("slow").disabled=true; }
+
+if(!SR) setMode("self","navigateur sans reconnaissance vocale");
+else if(!micPolicyAllowed()) setMode("self","micro bloqué par la page");
+else setMode("mic");
+async function boot(){
+  try{
+    const res = await fetch("phrases.json", {cache:"no-store"});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    DB = await res.json();
+    ALL = flatten(DB);
+    if(!ALL.length) throw new Error("aucune phrase");
+  }catch(err){
+    const box=document.createElement("p"); box.className="loaderr";
+    box.textContent = "Impossible de charger phrases.json ("+err.message+"). Ouvre la page depuis Netlify, ou en local avec « npx serve » : un fichier ouvert directement ne peut pas charger ses phrases.";
+    document.querySelector(".levels").replaceWith(box);
+    document.querySelectorAll(".card, .bar, #progressText").forEach(el=>el.style.display="none");
+    return;
+  }
+  const s0 = state.sel;
+  state.sel = validSel(s0) ? {phase:s0.phase||"all",week:s0.week||"all",lesson:s0.lesson||"all"} : latestSel();
+  render(); clearFeedback();
+}
+boot();
+</script>
+</body>
+</html>

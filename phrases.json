@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "phases": [
+    {
+      "id": "p1",
+      "number": 1,
+      "title": "Les fondations",
+      "weeks": [
+        {
+          "id": "p1-s01",
+          "number": 1,
+          "title": "Present perfect, prétérit et verbes irréguliers",
+          "lessons": [
+            {
+              "id": "p1-s01-l1",
+              "seance": 1,
+              "title": "Present perfect ou prétérit ?",
+              "date": "2026-11-11",
+              "phrases": [
+                {
+                  "id": "p1-s01-l1-01",
+                  "en": "I have known my manager for five years.",
+                  "fr": "Je connais mon manager depuis cinq ans.",
+                  "key": "have + known"
+                },
+                {
+                  "id": "p1-s01-l1-02",
+                  "en": "We launched the new ad format last Monday.",
+                  "fr": "Nous avons lancé le nouveau format publicitaire lundi dernier.",
+                  "key": "Prétérit + date passée"
+                },
+                {
+                  "id": "p1-s01-l1-03",
+                  "en": "Have you ever worked with Google Ad Manager?",
+                  "fr": "As-tu déjà travaillé avec Google Ad Manager ?",
+                  "key": "Have you ever…?"
+                },
+                {
+                  "id": "p1-s01-l1-04",
+                  "en": "The client has called three times this morning.",
+                  "fr": "Le client a appelé trois fois ce matin.",
+                  "key": "Present perfect : période en cours"
+                },
+                {
+                  "id": "p1-s01-l1-05",
+                  "en": "I started learning JavaScript ten years ago.",
+                  "fr": "J'ai commencé à apprendre JavaScript il y a dix ans.",
+                  "key": "ago + prétérit"
+                },
+                {
+                  "id": "p1-s01-l1-06",
+                  "en": "She hasn't finished the report yet.",
+                  "fr": "Elle n'a pas encore fini le rapport.",
+                  "key": "not… yet"
+                },
+                {
+                  "id": "p1-s01-l1-07",
+                  "en": "How long have you been a developer?",
+                  "fr": "Depuis combien de temps es-tu développeur ?",
+                  "key": "How long have you…?"
+                },
+                {
+                  "id": "p1-s01-l1-08",
+                  "en": "I've just fixed the bug, so you can test it now.",
+                  "fr": "Je viens de corriger le bug, tu peux tester maintenant.",
+                  "key": "have just + participe"
+                },
+                {
+                  "id": "p1-s01-l1-09",
+                  "en": "We have been working on this project since September.",
+                  "fr": "Nous travaillons sur ce projet depuis septembre.",
+                  "key": "have been + -ing"
+                },
+                {
+                  "id": "p1-s01-l1-10",
+                  "en": "I have worked as a developer since 2010.",
+                  "fr": "Je suis développeur depuis 2010.",
+                  "key": "as a + métier"
+                },
+                {
+                  "id": "p1-s01-l1-11",
+                  "en": "I have worked at CMI Media for five years.",
+                  "fr": "Je travaille chez CMI Media depuis cinq ans.",
+                  "key": "at + entreprise"
+                },
+                {
+                  "id": "p1-s01-l1-12",
+                  "en": "Last year, I went on vacation to Avoriaz.",
+                  "fr": "L'année dernière, je suis parti en vacances à Avoriaz.",
+                  "key": "on vacation"
+                },
+                {
+                  "id": "p1-s01-l1-13",
+                  "en": "I haven't finished the migration from TagCommander to GTM yet.",
+                  "fr": "Je n'ai pas encore fini la migration de TagCommander vers GTM.",
+                  "key": "the + nom précis"
+                }
+              ]
+            },
+            {
+              "id": "p1-s01-l2",
+              "seance": 2,
+              "title": "Les participes passés irréguliers",
+              "date": "2026-11-12",
+              "phrases": [
+                {
+                  "id": "p1-s01-l2-01",
+                  "en": "Have you ever been to the United States?",
+                  "fr": "Es-tu déjà allé aux États-Unis ?",
+                  "key": "been to"
+                },
+                {
+                  "id": "p1-s01-l2-02",
+                  "en": "I have written the documentation for the new widget.",
+                  "fr": "J'ai écrit la documentation du nouveau widget.",
+                  "key": "write, wrote, written"
+                },
+                {
+                  "id": "p1-s01-l2-03",
+                  "en": "The client has sent us the new creatives.",
+                  "fr": "Le client nous a envoyé les nouvelles créas.",
+                  "key": "send, sent, sent"
+                },
+                {
+                  "id": "p1-s01-l2-04",
+                  "en": "We have built a new tool for the traffic team.",
+                  "fr": "Nous avons construit un nouvel outil pour l'équipe trafic.",
+                  "key": "build, built, built"
+                },
+                {
+                  "id": "p1-s01-l2-05",
+                  "en": "I haven't seen the new campaign yet.",
+                  "fr": "Je n'ai pas encore vu la nouvelle campagne.",
+                  "key": "see, saw, seen"
+                },
+                {
+                  "id": "p1-s01-l2-06",
+                  "en": "She has taken the day off.",
+                  "fr": "Elle a pris sa journée.",
+                  "key": "take, took, taken"
+                },
+                {
+                  "id": "p1-s01-l2-07",
+                  "en": "We began the migration in September.",
+                  "fr": "Nous avons commencé la migration en septembre.",
+                  "key": "Prétérit + date passée"
+                },
+                {
+                  "id": "p1-s01-l2-08",
+                  "en": "He has gone to London; he'll be back on Monday.",
+                  "fr": "Il est parti à Londres, il revient lundi.",
+                  "key": "gone (il y est encore)"
+                },
+                {
+                  "id": "p1-s01-l2-09",
+                  "en": "Yesterday was a day off.",
+                  "fr": "Hier, c'était un jour de congé.",
+                  "key": "Yesterday was…"
+                },
+                {
+                  "id": "p1-s01-l2-10",
+                  "en": "I have built a new calendar to know when I have the children.",
+                  "fr": "J'ai créé un nouveau calendrier pour savoir quand j'ai les enfants.",
+                  "key": "pour + verbe = to"
+                },
+                {
+                  "id": "p1-s01-l2-11",
+                  "en": "I have found some activities for next weekend.",
+                  "fr": "J'ai trouvé des activités pour le week-end prochain.",
+                  "key": "next weekend"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "number": 2,
+      "title": "Travail et voyage",
+      "weeks": []
+    },
+    {
+      "id": "p3",
+      "number": 3,
+      "title": "Oral et entretiens",
+      "weeks": []
+    },
+    {
+      "id": "p4",
+      "number": 4,
+      "title": "Aisance et nuances",
+      "weeks": []
+    }
+  ]
+}
