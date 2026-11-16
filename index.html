@@ -45,6 +45,14 @@ h1{font-family:var(--font-display);font-weight:600;font-size:1.9rem;line-height:
 .status.mic{background:var(--good-bg);color:var(--good)}
 .status.self{background:var(--warn-bg);color:var(--warn)}
 .status strong{font-weight:600}
+.modes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.modes .chip{padding:8px 18px;font-weight:500}
+.ex-help{color:var(--muted);font-size:.9rem;margin:0}
+.nudge{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--good-bg);color:var(--good);border-radius:12px;padding:12px 16px}
+.nudge[hidden],.answer[hidden]{display:none}
+.answer{display:flex;flex-direction:column;gap:8px;border-left:3px solid var(--accent);padding:4px 0 4px 14px}
+.answer .sentence{font-size:1.3rem;min-height:0}
+.answer .alts{color:var(--muted);font-size:.9rem;margin:0}
 .levels{display:flex;flex-direction:column;gap:10px}
 .level{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:baseline}
 .level[hidden]{display:none}
@@ -112,8 +120,14 @@ ol.list li.current button{background:var(--accent-soft)}
 <div class="wrap">
   <header>
     <h1>Répète après moi</h1>
-    <p class="sub">Écoute la phrase, répète-la à voix haute, puis passe à la suivante. Les phrases viennent de tes séances d'anglais.</p>
+    <p class="sub">Les phrases viennent de tes séances d'anglais. Commence par les répéter, puis entraîne-toi à les retrouver à partir du français.</p>
   </header>
+
+  <div class="modes" role="group" aria-label="Exercice">
+    <button class="chip" type="button" id="exRepeat">Répéter</button>
+    <button class="chip" type="button" id="exTranslate">Traduire</button>
+    <p class="ex-help" id="exHelp"></p>
+  </div>
 
   <nav class="levels" aria-label="Choisir les phrases">
     <div class="level"><span class="lvl-label">Phase</span><div class="row" id="rowPhase" role="group" aria-label="Phase"></div></div>
@@ -122,6 +136,11 @@ ol.list li.current button{background:var(--accent-soft)}
   </nav>
   <div class="row"><span class="progress" id="progressText">0 / 0 validées</span></div>
   <div class="bar" aria-hidden="true"><i id="progressBar"></i></div>
+
+  <div class="nudge" id="nudge" hidden>
+    <span><strong>Toutes les phrases de cette sélection sont validées.</strong> Essaie maintenant de les retrouver à partir du français.</span>
+    <button class="b primary" type="button" id="goTranslate">Passer au mode Traduire</button>
+  </div>
 
   <div class="status" id="status"></div>
 
@@ -133,11 +152,18 @@ ol.list li.current button{background:var(--accent-soft)}
     </div>
     <p class="sentence" id="sentence"></p>
     <p class="fr" id="fr"></p>
+    <div class="answer" id="answer" hidden>
+      <span class="lvl-label">Réponse attendue</span>
+      <p class="sentence" id="answerText"></p>
+      <p class="alts" id="answerAlts"></p>
+      <div class="btns"><button class="b" type="button" id="playAnswer">Écouter la réponse</button></div>
+    </div>
 
     <div class="btns">
-      <button class="b primary" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Écouter</button>
+      <button class="b primary" id="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Écouter</span></button>
       <button class="b" id="slow">Écouter lentement</button>
-      <button class="b" id="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>Répéter au micro</span></button>
+      <button class="b" id="rec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="recLabel">Répéter au micro</span></button>
+      <button class="b" id="reveal" hidden>Voir la réponse</button>
       <button class="b good" id="selfOk" hidden>Je l'ai bien dite</button>
       <button class="b bad" id="selfKo" hidden>À refaire</button>
     </div>
@@ -158,19 +184,19 @@ ol.list li.current button{background:var(--accent-soft)}
     </div>
 
     <div class="toggles">
-      <label><input type="checkbox" id="hideText"> Cacher la phrase (écoute seule)</label>
-      <label><input type="checkbox" id="showFr" checked> Afficher la traduction</label>
+      <label id="hideTextLabel"><input type="checkbox" id="hideText"> Cacher la phrase (écoute seule)</label>
+      <label id="showFrLabel"><input type="checkbox" id="showFr" checked> Afficher la traduction</label>
       <label for="voice">Voix <select id="voice"><option value="">Voix anglaise par défaut</option></select></label>
     </div>
 
     <div class="handsfree" id="hfBox">
-      <p><strong>Mode mains libres</strong> : la page lit la phrase, t'écoute, te dit si c'est bon et enchaîne. Trois essais maximum par phrase.</p>
+      <p id="hfHelp"></p>
       <button class="b primary" id="hf">Lancer le mode mains libres</button>
     </div>
   </section>
 
   <section style="display:flex;flex-direction:column;gap:10px">
-    <div class="row"><h2>Phrases de la sélection</h2><button class="link" id="reset" style="margin-left:auto">Remettre la progression à zéro</button></div>
+    <div class="row"><h2>Phrases de la sélection</h2><button class="link" id="reset" style="margin-left:auto">Remettre à zéro la progression de ce mode</button></div>
     <ol class="list" id="list"></ol>
   </section>
 
@@ -178,6 +204,7 @@ ol.list li.current button{background:var(--accent-soft)}
     <h2>Mode d'emploi</h2>
     <p><strong>Vérification au micro</strong> : ouvre la page dans Chrome (sur Netlify, ou en local avec <code>npx serve</code>). Accepte l'accès au micro : la page transcrit ce que tu dis et vérifie chaque mot.</p>
     <p><strong>Nouvelles phrases</strong> : elles sont ajoutées après chaque séance dans <code>phrases.json</code>, rangées par phase, semaine et séance. Ta progression est gardée dans ce navigateur.</p>
+    <p><strong>Mode Traduire</strong> : la page affiche et lit la phrase en français ; tu la dis en anglais. Plusieurs traductions peuvent être justes : si la tienne est correcte mais refusée, clique sur « Ma réponse était juste ».</p>
     <p><strong>Sans micro</strong> (navigateur qui ne le permet pas, ou accès refusé) : écoute, répète, puis indique toi-même si tu l'as bien dite.</p>
     <p>La page vérifie les mots que tu prononces, pas ton accent : si elle comprend ta phrase, un anglophone la comprendra aussi. Les noms propres (CMI, GTM, TagCommander, Avoriaz, JavaScript) ne sont pas comptés.</p>
   </section>
@@ -198,7 +225,9 @@ const store = {
 
 const state = {
   sel: store.get("sel", null),
-  validated: new Set(store.get("validated",[])),
+  ex: store.get("ex","repeat") === "translate" ? "translate" : "repeat",
+  done: { repeat: new Set(store.get("validated",[])), translate: new Set(store.get("validatedT",[])) },
+  revealed: false,
   pos: 0, attempts: 0, handsFree: false, listening: false,
   hide: store.get("hide",false), showFr: store.get("showFr",true),
   voiceURI: store.get("voice",""),
@@ -249,10 +278,12 @@ function evaluate(expected, alternatives){
 
 /* ---------- speech synthesis ---------- */
 const synth = window.speechSynthesis || null;
-let voices = [];
+let voices = [], frVoices = [];
 function loadVoices(){
   if(!synth) return;
-  voices = synth.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+  const all = synth.getVoices();
+  voices = all.filter(v=>/^en[-_]/i.test(v.lang));
+  frVoices = all.filter(v=>/^fr[-_]/i.test(v.lang));
   const sel = $("voice"); const keep = state.voiceURI;
   sel.innerHTML = '<option value="">Voix anglaise par défaut</option>';
   voices.forEach(v=>{ const o=document.createElement("option"); o.value=v.voiceURI; o.textContent=`${v.name} (${v.lang})`; sel.appendChild(o); });
@@ -264,12 +295,18 @@ function pickVoice(){
   for(const p of pref){ const v=voices.find(v=>p.test(v.name)); if(v) return v; }
   return voices.find(v=>/en-US/i.test(v.lang)) || voices[0] || null;
 }
-function speak(text, rate=0.95){
+function pickFrVoice(){
+  const pref=[/Google fran/i,/Am[ée]lie/i,/Thomas/i,/Microsoft (Denise|Henri|Julie|Paul)/i];
+  for(const p of pref){ const v=frVoices.find(v=>p.test(v.name)); if(v) return v; }
+  return frVoices.find(v=>/fr-FR/i.test(v.lang)) || frVoices[0] || null;
+}
+function speak(text, rate=0.95, lang="en"){
   return new Promise(resolve=>{
     if(!synth){ resolve(); return; }
     synth.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    const v = pickVoice(); if(v){ u.voice=v; u.lang=v.lang; } else u.lang="en-US";
+    if(lang==="fr"){ const v=pickFrVoice(); if(v){ u.voice=v; u.lang=v.lang; } else u.lang="fr-FR"; }
+    else { const v = pickVoice(); if(v){ u.voice=v; u.lang=v.lang; } else u.lang="en-US"; }
     u.rate = rate;
     let done=false; const fin=()=>{ if(!done){done=true;resolve();} };
     u.onend=fin; u.onerror=fin;
@@ -313,7 +350,15 @@ function inSel(x, sel){
   return true;
 }
 function items(){ return ALL.filter(x=>inSel(x,state.sel)); }
-function count(filterFn){ const list=ALL.filter(filterFn); return {n:list.length, v:list.filter(x=>state.validated.has(x.id)).length}; }
+function doneSet(){ return state.done[state.ex]; }
+function count(filterFn){ const list=ALL.filter(filterFn); const set=doneSet(); return {n:list.length, v:list.filter(x=>set.has(x.id)).length}; }
+function promptText(d){ return state.ex==="translate" ? d.fr : d.en; }
+function promptLang(){ return state.ex==="translate" ? "fr" : "en"; }
+function targets(d){ return [d.en, ...(Array.isArray(d.alternatives)?d.alternatives:[])]; }
+function setEx(ex){
+  stopHF(); state.ex=ex; store.set("ex",ex); state.attempts=0; state.revealed=false;
+  setMode(state.mode); clearFeedback(); render();
+}
 function latestSel(){
   const last = ALL[ALL.length-1];
   return last ? {phase:last.phase.id, week:last.week.id, lesson:last.lesson.id} : {phase:"all",week:"all",lesson:"all"};
@@ -322,7 +367,7 @@ function validSel(sel){
   if(!sel || typeof sel!=="object") return false;
   return ALL.some(x=>inSel(x,{phase:sel.phase||"all",week:sel.week||"all",lesson:sel.lesson||"all"}));
 }
-function setSel(sel){ stopHF(); state.sel=sel; store.set("sel",sel); state.pos=0; state.attempts=0; clearFeedback(); render(); }
+function setSel(sel){ stopHF(); state.sel=sel; store.set("sel",sel); state.pos=0; state.attempts=0; state.revealed=false; clearFeedback(); render(); }
 function pad(n){ return String(n).padStart(2,"0"); }
 function chip(label, active, onClick, c, disabled){
   const b=document.createElement("button"); b.className="chip"; b.type="button";
@@ -361,19 +406,28 @@ function setMode(mode, reason){
   const st = $("status");
   if(mode==="mic"){
     st.className="status mic";
-    st.innerHTML="<span><strong>Micro prêt.</strong> Clique sur « Répéter au micro » : la page vérifie chaque mot que tu prononces.</span>";
+    st.innerHTML = state.ex==="translate"
+      ? "<span><strong>Micro prêt.</strong> Clique sur « Répondre au micro » et dis la phrase en anglais : la page vérifie chaque mot.</span>"
+      : "<span><strong>Micro prêt.</strong> Clique sur « Répéter au micro » : la page vérifie chaque mot que tu prononces.</span>";
   }else{
     st.className="status self";
-    st.innerHTML=`<span><strong>Micro indisponible ici${reason?" ("+reason+")":""}.</strong> Écoute, répète, puis valide toi-même. Pour la vérification au micro, ouvre le fichier HTML dans Chrome (voir le mode d'emploi en bas).</span>`;
+    if(reason) state.micReason = reason;
+    st.innerHTML=`<span><strong>Micro indisponible ici${state.micReason?" ("+state.micReason+")":""}.</strong> ${state.ex==="translate"?"Dis la phrase en anglais à voix haute, regarde la réponse, puis valide toi-même.":"Écoute, répète, puis valide toi-même."} Pour la vérification au micro, ouvre la page dans Chrome (voir le mode d'emploi en bas).</span>`;
     state.handsFree=false;
   }
   $("rec").hidden = mode!=="mic";
-  $("selfOk").hidden = mode==="mic";
-  $("selfKo").hidden = mode==="mic";
   $("hfBox").hidden = mode!=="mic";
+  renderSelfButtons();
   renderHF();
 }
 
+function renderSelfButtons(){
+  const self = state.mode!=="mic";
+  const needReveal = self && state.ex==="translate" && !state.revealed;
+  $("reveal").hidden = !needReveal;
+  $("selfOk").hidden = !self || needReveal;
+  $("selfKo").hidden = !self || needReveal;
+}
 function render(){
   const list = items();
   if(state.pos >= list.length) state.pos = 0;
@@ -383,28 +437,51 @@ function render(){
   $("where").textContent = `P${d.phase.number} · Semaine ${pad(d.week.number)} · Séance ${d.lesson.seance}`;
   $("where").title = d.lesson.title;
   $("key").textContent = d.key;
-  $("donePill").hidden = !state.validated.has(d.id);
-  const sEl = $("sentence"); sEl.textContent = d.en; sEl.classList.toggle("hidden", state.hide);
-  sEl.setAttribute("aria-hidden", state.hide ? "true" : "false");
-  $("fr").textContent = d.fr; $("fr").hidden = !state.showFr;
+  const tr = state.ex==="translate";
+  $("exRepeat").setAttribute("aria-pressed", String(!tr));
+  $("exTranslate").setAttribute("aria-pressed", String(tr));
+  $("exHelp").textContent = tr ? "Lis ou écoute la phrase en français, puis dis-la en anglais." : "Écoute la phrase en anglais, puis répète-la.";
+  $("donePill").hidden = !doneSet().has(d.id);
+  const sEl = $("sentence"); sEl.textContent = promptText(d);
+  const hideNow = !tr && state.hide;
+  sEl.classList.toggle("hidden", hideNow); sEl.setAttribute("aria-hidden", hideNow ? "true" : "false");
+  sEl.lang = tr ? "fr" : "en";
+  $("fr").textContent = d.fr; $("fr").hidden = tr || !state.showFr;
+  $("hideTextLabel").hidden = tr; $("showFrLabel").hidden = tr;
   $("hideText").checked = state.hide; $("showFr").checked = state.showFr;
+  $("answer").hidden = !(tr && state.revealed);
+  $("answerText").textContent = d.en; $("answerText").lang = "en";
+  const alts = Array.isArray(d.alternatives) ? d.alternatives : [];
+  $("answerAlts").textContent = alts.length ? "Aussi accepté : " + alts.join(" / ") : ""; $("answerAlts").hidden = !alts.length;
+  $("play").querySelector("span").textContent = tr ? "Écouter en français" : "Écouter";
+  $("recLabel").textContent = tr ? "Répondre au micro" : "Répéter au micro";
+  $("forceOk").textContent = tr ? "Ma réponse était juste" : "Valider quand même";
+  $("hfHelp").innerHTML = tr
+    ? "<strong>Mode mains libres</strong> : la page lit la phrase en français, t'écoute, te dit si c'est juste, te donne la réponse et enchaîne. Deux essais par phrase."
+    : "<strong>Mode mains libres</strong> : la page lit la phrase, t'écoute, te dit si c'est bon et enchaîne. Trois essais maximum par phrase.";
+  renderSelfButtons();
   $("prev").disabled = list.length<2; $("next").disabled = list.length<2;
-  const v = list.filter(x=>state.validated.has(x.id)).length;
-  $("progressText").textContent = `${v} / ${list.length} validées`;
+  const set = doneSet();
+  const v = list.filter(x=>set.has(x.id)).length;
+  $("progressText").textContent = `${v} / ${list.length} validées en mode ${tr?"Traduire":"Répéter"}`;
+  $("nudge").hidden = !( !tr && list.length && v===list.length );
   $("progressBar").style.width = (list.length? v/list.length*100 : 0) + "%";
   const ol = $("list"); ol.innerHTML="";
   list.forEach((x,i)=>{
     const li=document.createElement("li"); if(i===state.pos) li.className="current";
     const b=document.createElement("button");
-    b.innerHTML=`<span class="num">${i+1}</span><span></span><span class="dot${state.validated.has(x.id)?" v":""}" title="${state.validated.has(x.id)?"Validée":"Pas encore validée"}"></span>`;
-    b.children[1].textContent = x.en;
-    b.addEventListener("click",()=>{ stopHF(); state.pos=i; state.attempts=0; clearFeedback(); render(); });
+    b.innerHTML=`<span class="num">${i+1}</span><span></span><span class="dot${set.has(x.id)?" v":""}" title="${set.has(x.id)?"Validée":"Pas encore validée"}"></span>`;
+    b.children[1].textContent = tr ? x.fr : x.en;
+    b.addEventListener("click",()=>{ stopHF(); state.pos=i; state.attempts=0; state.revealed=false; clearFeedback(); render(); });
     li.appendChild(b); ol.appendChild(li);
   });
 }
 function clearFeedback(){
   const fb=$("feedback"); fb.className="feedback info";
-  $("fbTitle").textContent = state.mode==="mic" ? "Clique sur « Écouter », puis répète la phrase au micro." : "Clique sur « Écouter », répète la phrase à voix haute, puis valide.";
+  const tr = state.ex==="translate";
+  $("fbTitle").textContent = state.mode==="mic"
+    ? (tr ? "Clique sur « Répondre au micro » et dis la phrase en anglais." : "Clique sur « Écouter », puis répète la phrase au micro.")
+    : (tr ? "Dis la phrase en anglais à voix haute, puis clique sur « Voir la réponse »." : "Clique sur « Écouter », répète la phrase à voix haute, puis valide.");
   $("fbWords").innerHTML=""; $("fbHeard").textContent=""; $("fbActions").hidden=true;
 }
 function showInfo(msg){ const fb=$("feedback"); fb.className="feedback info"; $("fbTitle").textContent=msg; $("fbWords").innerHTML=""; $("fbHeard").textContent=""; $("fbActions").hidden=true; }
@@ -412,35 +489,46 @@ function showResult(ev){
   const fb=$("feedback");
   const ok = ev.missing===0;
   fb.className = "feedback " + (ok?"ok":"ko");
-  $("fbTitle").textContent = ok ? "Validé : tous les mots sont là." : (ev.missing===1 ? "Presque : un mot n'a pas été reconnu." : `${ev.missing} mots n'ont pas été reconnus.`);
+  const tr = state.ex==="translate";
+  $("fbTitle").textContent = ok
+    ? (tr ? "Juste ! Ta traduction correspond." : "Validé : tous les mots sont là.")
+    : tr ? (ev.missing===1 ? "Presque : il manque un mot ou un mot est différent." : `Pas tout à fait : ${ev.missing} mots diffèrent de la réponse attendue.`)
+         : (ev.missing===1 ? "Presque : un mot n'a pas été reconnu." : `${ev.missing} mots n'ont pas été reconnus.`);
   const wrap=$("fbWords"); wrap.innerHTML="";
   ev.words.forEach(w=>{ const s=document.createElement("span"); s.className="w "+w.status; s.textContent=w.text; if(w.status==="miss") s.title="Mot manquant ou mal reconnu"; wrap.appendChild(s); });
   $("fbHeard").textContent = ev.heard ? `Entendu : « ${ev.heard} »` : "";
   $("fbActions").hidden = ok || state.handsFree;
 }
-function markValidated(d){ state.validated.add(d.id); store.set("validated",[...state.validated]); }
+function markValidated(d){ const set=doneSet(); set.add(d.id); store.set(state.ex==="translate"?"validatedT":"validated",[...set]); }
 function go(delta){
-  const n=items().length; state.pos=(state.pos+delta+n)%n; state.attempts=0; clearFeedback(); render();
+  const n=items().length; state.pos=(state.pos+delta+n)%n; state.attempts=0; state.revealed=false; clearFeedback(); render();
+}
+function evaluateAll(d, alts){
+  let best=null;
+  for(const t of targets(d)){ const ev=evaluate(t, alts); if(!best || ev.missing<best.missing) best=ev; }
+  return best;
 }
 
 /* ---------- actions ---------- */
 async function doRecord(){
   if(state.listening) return;
   const d=current();
-  state.listening=true; const btn=$("rec"); btn.classList.add("listening"); btn.querySelector("span").textContent="J'écoute…";
+  state.listening=true; const btn=$("rec"); btn.classList.add("listening"); $("recLabel").textContent="J'écoute…";
   showInfo("Parle maintenant…");
   let alts=null, err=null;
   try{ alts = await recognize(); }catch(e){ err=e; }
-  state.listening=false; btn.classList.remove("listening"); btn.querySelector("span").textContent="Répéter au micro";
+  state.listening=false; btn.classList.remove("listening"); $("recLabel").textContent = state.ex==="translate" ? "Répondre au micro" : "Répéter au micro";
   if(err){
     if(["not-allowed","service-not-allowed","audio-capture","start-failed"].includes(err)){ setMode("self","accès refusé"); clearFeedback(); return null; }
     showInfo(err==="no-speech" ? "Je n'ai rien entendu. Réessaie en parlant un peu plus fort." : (err==="network" ? "La reconnaissance vocale a besoin d'Internet. Vérifie ta connexion." : "La reconnaissance a échoué. Réessaie."));
     return null;
   }
   if(!alts.length){ showInfo("Je n'ai rien entendu. Réessaie en parlant un peu plus fort."); return null; }
-  const ev = evaluate(d.en, alts);
+  const ev = evaluateAll(d, alts);
+  if(state.ex==="translate"){ state.revealed=true; }
+  if(ev.missing===0) markValidated(d);
+  render();
   showResult(ev);
-  if(ev.missing===0){ markValidated(d); render(); }
   return ev;
 }
 
@@ -450,19 +538,23 @@ async function runHF(){
   state.handsFree=true; renderHF();
   while(state.handsFree && state.mode==="mic"){
     const d=current();
-    await speak(d.en);
+    const tr = state.ex==="translate";
+    if(tr && state.revealed){ state.revealed=false; render(); }
+    await speak(promptText(d), 0.95, promptLang());
     if(!state.handsFree) break;
     await sleep(200);
     const ev = await doRecord();
     if(!state.handsFree || state.mode!=="mic") break;
     if(ev && ev.missing===0){
       await speak("Well done!", 1);
+      if(tr){ await sleep(150); await speak(d.en); }
       state.attempts=0;
       if(state.pos===items().length-1){ await speak("You have finished the list.", 1); stopHF(); break; }
       await sleep(300); go(1);
     }else{
       state.attempts++;
-      if(state.attempts>=3){
+      if(tr && ev){ await speak("The answer is:", 1); await speak(d.en); }
+      if(state.attempts >= (tr ? 2 : 3)){
         await speak("Let's move on.", 1); state.attempts=0;
         if(state.pos===items().length-1){ stopHF(); break; }
         go(1);
@@ -475,20 +567,28 @@ async function runHF(){
   renderHF();
 }
 
-$("play").addEventListener("click",()=>{ stopHF(); speak(current().en); });
-$("slow").addEventListener("click",()=>{ stopHF(); speak(current().en, 0.65); });
+$("play").addEventListener("click",()=>{ stopHF(); speak(promptText(current()), 0.95, promptLang()); });
+$("slow").addEventListener("click",()=>{ stopHF(); speak(promptText(current()), 0.65, promptLang()); });
+$("playAnswer").addEventListener("click",()=>{ stopHF(); speak(current().en); });
+$("reveal").addEventListener("click",()=>{ state.revealed=true; render(); speak(current().en); });
+$("exRepeat").addEventListener("click",()=>setEx("repeat"));
+$("exTranslate").addEventListener("click",()=>setEx("translate"));
+$("goTranslate").addEventListener("click",()=>{ setEx("translate"); window.scrollTo({top:0, behavior: (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ? "auto" : "smooth"}); });
 $("rec").addEventListener("click",()=>{ stopHF(); doRecord(); });
-$("retry").addEventListener("click",async()=>{ await speak(current().en); doRecord(); });
+$("retry").addEventListener("click",async()=>{ if(state.ex==="translate"){ state.revealed=false; render(); } await speak(promptText(current()), 0.95, promptLang()); doRecord(); });
 $("forceOk").addEventListener("click",()=>{ markValidated(current()); $("fbActions").hidden=true; $("fbTitle").textContent="Validée."; render(); });
 $("selfOk").addEventListener("click",()=>{ markValidated(current()); render(); go(1); });
-$("selfKo").addEventListener("click",()=>{ showInfo("Réécoute-la lentement, puis réessaie."); speak(current().en,0.65); });
+$("selfKo").addEventListener("click",()=>{
+  if(state.ex==="translate"){ showInfo("Réécoute la réponse, puis réessaie de la dire sans la regarder."); speak(current().en,0.65); state.revealed=false; setTimeout(render, 2500); }
+  else { showInfo("Réécoute-la lentement, puis réessaie."); speak(current().en,0.65); }
+});
 $("prev").addEventListener("click",()=>{ stopHF(); go(-1); });
 $("next").addEventListener("click",()=>{ stopHF(); go(1); });
 $("hf").addEventListener("click",()=>{ if(state.handsFree) stopHF(); else runHF(); });
 $("hideText").addEventListener("change",e=>{ state.hide=e.target.checked; store.set("hide",state.hide); render(); });
 $("showFr").addEventListener("change",e=>{ state.showFr=e.target.checked; store.set("showFr",state.showFr); render(); });
 $("voice").addEventListener("change",e=>{ state.voiceURI=e.target.value; store.set("voice",state.voiceURI); });
-$("reset").addEventListener("click",()=>{ state.validated.clear(); store.set("validated",[]); render(); });
+$("reset").addEventListener("click",()=>{ doneSet().clear(); store.set(state.ex==="translate"?"validatedT":"validated",[]); render(); });
 
 if(synth){ loadVoices(); if("onvoiceschanged" in synth) synth.onvoiceschanged = loadVoices; }
 else { $("play").disabled=true; $("slow").disabled=true; }

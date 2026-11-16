@@ -21,7 +21,10 @@
                   "id": "p1-s01-l1-01",
                   "en": "I have known my manager for five years.",
                   "fr": "Je connais mon manager depuis cinq ans.",
-                  "key": "have + known"
+                  "key": "have + known",
+                  "alternatives": [
+                    "I have known my boss for five years."
+                  ]
                 },
                 {
                   "id": "p1-s01-l1-02",
@@ -45,7 +48,11 @@
                   "id": "p1-s01-l1-05",
                   "en": "I started learning JavaScript ten years ago.",
                   "fr": "J'ai commencé à apprendre JavaScript il y a dix ans.",
-                  "key": "ago + prétérit"
+                  "key": "ago + prétérit",
+                  "alternatives": [
+                    "I began learning JavaScript ten years ago.",
+                    "I started to learn JavaScript ten years ago."
+                  ]
                 },
                 {
                   "id": "p1-s01-l1-06",
@@ -69,25 +76,38 @@
                   "id": "p1-s01-l1-09",
                   "en": "We have been working on this project since September.",
                   "fr": "Nous travaillons sur ce projet depuis septembre.",
-                  "key": "have been + -ing"
+                  "key": "have been + -ing",
+                  "alternatives": [
+                    "We have worked on this project since September."
+                  ]
                 },
                 {
                   "id": "p1-s01-l1-10",
                   "en": "I have worked as a developer since 2010.",
                   "fr": "Je suis développeur depuis 2010.",
-                  "key": "as a + métier"
+                  "key": "as a + métier",
+                  "alternatives": [
+                    "I have been a developer since 2010.",
+                    "I have been working as a developer since 2010."
+                  ]
                 },
                 {
                   "id": "p1-s01-l1-11",
                   "en": "I have worked at CMI Media for five years.",
                   "fr": "Je travaille chez CMI Media depuis cinq ans.",
-                  "key": "at + entreprise"
+                  "key": "at + entreprise",
+                  "alternatives": [
+                    "I have been working at CMI Media for five years."
+                  ]
                 },
                 {
                   "id": "p1-s01-l1-12",
                   "en": "Last year, I went on vacation to Avoriaz.",
                   "fr": "L'année dernière, je suis parti en vacances à Avoriaz.",
-                  "key": "on vacation"
+                  "key": "on vacation",
+                  "alternatives": [
+                    "Last year, I went on holiday to Avoriaz."
+                  ]
                 },
                 {
                   "id": "p1-s01-l1-13",
@@ -107,7 +127,10 @@
                   "id": "p1-s01-l2-01",
                   "en": "Have you ever been to the United States?",
                   "fr": "Es-tu déjà allé aux États-Unis ?",
-                  "key": "been to"
+                  "key": "been to",
+                  "alternatives": [
+                    "Have you ever been to the US?"
+                  ]
                 },
                 {
                   "id": "p1-s01-l2-02",
@@ -143,7 +166,10 @@
                   "id": "p1-s01-l2-07",
                   "en": "We began the migration in September.",
                   "fr": "Nous avons commencé la migration en septembre.",
-                  "key": "Prétérit + date passée"
+                  "key": "Prétérit + date passée",
+                  "alternatives": [
+                    "We started the migration in September."
+                  ]
                 },
                 {
                   "id": "p1-s01-l2-08",
@@ -155,13 +181,19 @@
                   "id": "p1-s01-l2-09",
                   "en": "Yesterday was a day off.",
                   "fr": "Hier, c'était un jour de congé.",
-                  "key": "Yesterday was…"
+                  "key": "Yesterday was…",
+                  "alternatives": [
+                    "Yesterday, I had a day off."
+                  ]
                 },
                 {
                   "id": "p1-s01-l2-10",
                   "en": "I have built a new calendar to know when I have the children.",
                   "fr": "J'ai créé un nouveau calendrier pour savoir quand j'ai les enfants.",
-                  "key": "pour + verbe = to"
+                  "key": "pour + verbe = to",
+                  "alternatives": [
+                    "I have created a new calendar to know when I have the children."
+                  ]
                 },
                 {
                   "id": "p1-s01-l2-11",

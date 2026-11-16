@@ -39,6 +39,8 @@ for (const p of db.phases ?? []) {
         need(x, ["id", "en", "fr", "key"], `phrase ${x.id}`);
         unique(x.id, `phrase ${x.id}`);
         if (!x.id?.startsWith(`${l.id}-`)) errors.push(`phrase ${x.id} : l'id doit commencer par « ${l.id}- »`);
+        if (x.alternatives !== undefined && !(Array.isArray(x.alternatives) && x.alternatives.every((a) => typeof a === "string" && a.trim())))
+          errors.push(`phrase ${x.id} : « alternatives » doit être une liste de phrases`);
       }
     }
   }
