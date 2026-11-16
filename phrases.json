@@ -202,6 +202,190 @@
                   "key": "next weekend"
                 }
               ]
+            },
+            {
+              "id": "p1-s01-l3",
+              "seance": 3,
+              "title": "Present perfect simple, continu ou prétérit ?",
+              "date": "2026-11-16",
+              "phrases": [
+                {
+                  "id": "p1-s01-l3-01",
+                  "en": "I have been working on the GTM migration since September.",
+                  "fr": "Je travaille sur la migration GTM depuis septembre.",
+                  "key": "have been + -ing + since"
+                },
+                {
+                  "id": "p1-s01-l3-02",
+                  "en": "We deployed the new carousel widget two days ago.",
+                  "fr": "Nous avons déployé le nouveau widget carrousel il y a deux jours.",
+                  "key": "ago + prétérit",
+                  "alternatives": [
+                    "We rolled out the new carousel widget two days ago."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-03",
+                  "en": "How long have you been using Google Ad Manager?",
+                  "fr": "Depuis combien de temps utilises-tu Google Ad Manager ?",
+                  "key": "How long have you been + -ing?"
+                },
+                {
+                  "id": "p1-s01-l3-04",
+                  "en": "I have known the traffic team for five years.",
+                  "fr": "Je connais l'équipe trafic depuis cinq ans.",
+                  "key": "Verbe d'état : have known"
+                },
+                {
+                  "id": "p1-s01-l3-05",
+                  "en": "She has written three e-mails to the client this morning.",
+                  "fr": "Elle a écrit trois e-mails au client ce matin.",
+                  "key": "Present perfect : période en cours",
+                  "alternatives": [
+                    "She has written three emails to the client this morning.",
+                    "She has written the client three e-mails this morning.",
+                    "She has written the client three emails this morning."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-06",
+                  "en": "The sales team has been waiting for the new ad format for weeks.",
+                  "fr": "L'équipe commerciale attend le nouveau format publicitaire depuis des semaines.",
+                  "key": "have been waiting for",
+                  "alternatives": [
+                    "The sales team have been waiting for the new ad format for weeks."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-07",
+                  "en": "We began the migration in September, and we have been testing the new tags since Monday.",
+                  "fr": "Nous avons commencé la migration en septembre, et nous testons les nouveaux tags depuis lundi.",
+                  "key": "began, puis have been + -ing",
+                  "alternatives": [
+                    "We started the migration in September, and we have been testing the new tags since Monday."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-08",
+                  "en": "I have been working as a developer at CMI Media for five years.",
+                  "fr": "Je travaille comme développeur chez CMI Media depuis cinq ans.",
+                  "key": "for + durée",
+                  "alternatives": [
+                    "I have worked as a developer at CMI Media for five years."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-09",
+                  "en": "Yesterday was a day off, so I built a tool to track the campaigns.",
+                  "fr": "Hier, c'était un jour de congé, alors j'ai construit un outil pour suivre les campagnes.",
+                  "key": "build, built, built",
+                  "alternatives": [
+                    "Yesterday was a day off, so I built a tool to track campaigns.",
+                    "Yesterday was a day off, so I created a tool to track the campaigns.",
+                    "I had a day off yesterday, so I built a tool to track the campaigns."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-10",
+                  "en": "How long have you known the new ad ops manager?",
+                  "fr": "Depuis combien de temps connais-tu le nouveau responsable ad ops ?",
+                  "key": "Verbe d'état : pas de continu"
+                },
+                {
+                  "id": "p1-s01-l3-11",
+                  "en": "I have been learning English for a week.",
+                  "fr": "J'apprends l'anglais depuis une semaine.",
+                  "key": "for + durée (pas since)",
+                  "alternatives": [
+                    "I have been learning English for one week.",
+                    "I have been studying English for a week."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-12",
+                  "en": "I have known my best friend since 2002.",
+                  "fr": "Je connais mon meilleur ami depuis 2002.",
+                  "key": "know, knew, known"
+                },
+                {
+                  "id": "p1-s01-l3-13",
+                  "en": "I finished the migration project two days ago.",
+                  "fr": "J'ai terminé le projet de migration il y a deux jours.",
+                  "key": "ago + prétérit",
+                  "alternatives": [
+                    "I completed the migration project two days ago."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-14",
+                  "en": "I started working at CMI Media five years ago.",
+                  "fr": "J'ai commencé à travailler chez CMI Media il y a cinq ans.",
+                  "key": "il y a = ago + prétérit",
+                  "alternatives": [
+                    "I began working at CMI Media five years ago.",
+                    "I started to work at CMI Media five years ago.",
+                    "I began to work at CMI Media five years ago."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-15",
+                  "en": "How long have you been waiting for the meeting?",
+                  "fr": "Depuis combien de temps attends-tu la réunion ?",
+                  "key": "wait for"
+                },
+                {
+                  "id": "p1-s01-l3-16",
+                  "en": "Here's a quick update on my work.",
+                  "fr": "Voici un point rapide sur mon travail.",
+                  "key": "an update on",
+                  "alternatives": [
+                    "Here is a quick update on my work."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-17",
+                  "en": "I have been working on the migration for two months.",
+                  "fr": "Je travaille sur la migration depuis deux mois.",
+                  "key": "have been + -ing + for"
+                },
+                {
+                  "id": "p1-s01-l3-18",
+                  "en": "I have also prepared an audit to improve the code.",
+                  "fr": "J'ai aussi préparé un audit pour améliorer le code.",
+                  "key": "also après l'auxiliaire, an + voyelle"
+                },
+                {
+                  "id": "p1-s01-l3-19",
+                  "en": "It has taken me two weeks, and I haven't finished yet.",
+                  "fr": "Ça m'a pris deux semaines, et je n'ai pas encore fini.",
+                  "key": "take, took, taken ; not… yet",
+                  "alternatives": [
+                    "It's taken me two weeks, and I haven't finished yet.",
+                    "It has taken me two weeks, and I haven't finished it yet."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-20",
+                  "en": "I'll get back to you when you can test the project.",
+                  "fr": "Je reviens vers vous quand vous pourrez tester le projet.",
+                  "key": "get back to ; when + présent",
+                  "alternatives": [
+                    "I'll get back to you once you can test the project.",
+                    "I'll get back to you as soon as you can test the project."
+                  ]
+                },
+                {
+                  "id": "p1-s01-l3-21",
+                  "en": "Let me know if you have any questions.",
+                  "fr": "N'hésitez pas si vous avez des questions.",
+                  "key": "any après if",
+                  "alternatives": [
+                    "Don't hesitate to ask if you have any questions.",
+                    "Feel free to ask if you have any questions.",
+                    "Feel free to reach out if you have any questions."
+                  ]
+                }
+              ]
             }
           ]
         }
