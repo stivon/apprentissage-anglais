@@ -388,6 +388,120 @@
               ]
             }
           ]
+        },
+        {
+          "id": "p1-s02",
+          "number": 2,
+          "title": "Present perfect continu : activité ou résultat ?",
+          "lessons": [
+            {
+              "id": "p1-s02-l4",
+              "seance": 4,
+              "title": "Activité ou résultat ?",
+              "date": "2026-11-18",
+              "phrases": [
+                {
+                  "id": "p1-s02-l4-01",
+                  "en": "I have been learning English since last Monday.",
+                  "fr": "J'apprends l'anglais depuis lundi dernier.",
+                  "key": "have been + -ing + since",
+                  "alternatives": [
+                    "I've been learning English since last Monday."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l4-02",
+                  "en": "I have been working on Claude for several days.",
+                  "fr": "Je travaille sur Claude depuis plusieurs jours.",
+                  "key": "have been + -ing + for",
+                  "alternatives": [
+                    "I've been working on Claude for several days."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l4-03",
+                  "en": "I finished my presentation on the migration project on Monday.",
+                  "fr": "J'ai terminé ma présentation sur le projet de migration lundi.",
+                  "key": "Prétérit + jour passé",
+                  "alternatives": [
+                    "I finished my presentation about the migration project on Monday."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l4-04",
+                  "en": "Last year, I worked on a carousel widget, and the sales team was happy to show it to their client.",
+                  "fr": "L'an dernier, j'ai travaillé sur un widget carrousel, et l'équipe commerciale était ravie de le montrer à son client.",
+                  "key": "Prétérit + last year",
+                  "alternatives": [
+                    "Last year I worked on a carousel widget, and the sales team was glad to show it to their client."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l4-05",
+                  "en": "I went to Panama in April.",
+                  "fr": "Je suis allé au Panama en avril.",
+                  "key": "Prétérit + mois",
+                  "alternatives": [
+                    "In April, I went to Panama."
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "p1-s02-l5",
+              "seance": 5,
+              "title": "Formes irrégulières et since / for",
+              "date": "2026-11-20",
+              "phrases": [
+                {
+                  "id": "p1-s02-l5-01",
+                  "en": "I've been looking for a new job since last week.",
+                  "fr": "Je cherche un nouveau poste depuis la semaine dernière.",
+                  "key": "have been + -ing + since",
+                  "alternatives": [
+                    "I have been looking for a new job since last week."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l5-02",
+                  "en": "I have known my best friend for several years.",
+                  "fr": "Je connais mon meilleur ami depuis plusieurs années.",
+                  "key": "verbe d'état + for",
+                  "alternatives": [
+                    "I've known my best friend for several years."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l5-03",
+                  "en": "I have already finished my homework.",
+                  "fr": "J'ai déjà fini mes devoirs.",
+                  "key": "already + present perfect",
+                  "alternatives": [
+                    "I've already finished my homework."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l5-04",
+                  "en": "I made my portfolio last year.",
+                  "fr": "J'ai fait mon portfolio l'an dernier.",
+                  "key": "Prétérit + last year",
+                  "alternatives": [
+                    "I built my portfolio last year.",
+                    "I created my portfolio last year."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l5-05",
+                  "en": "I'd like to know when you come back from China.",
+                  "fr": "Je voudrais savoir quand tu reviens de Chine.",
+                  "key": "to know when + présent",
+                  "alternatives": [
+                    "I would like to know when you come back from China."
+                  ]
+                }
+              ]
+            }
+          ]
         }
       ]
     },
