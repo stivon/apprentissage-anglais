@@ -500,6 +500,116 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "p1-s02-l6",
+              "seance": 6,
+              "title": "Present perfect : already, yet, still et le choix du temps",
+              "date": "2026-11-26",
+              "phrases": [
+                {
+                  "id": "p1-s02-l6-01",
+                  "en": "I still haven't sent the report, so I can't close the ticket.",
+                  "fr": "Je n'ai toujours pas envoyé le rapport, donc je ne peux pas fermer le ticket.",
+                  "key": "still + négation : present perfect simple"
+                },
+                {
+                  "id": "p1-s02-l6-02",
+                  "en": "Have you finished the migration yet?",
+                  "fr": "Tu as fini la migration ?",
+                  "key": "yet en question : present perfect simple"
+                },
+                {
+                  "id": "p1-s02-l6-03",
+                  "en": "The ad server crashed last night, and it is working again now.",
+                  "fr": "Le serveur publicitaire a planté hier soir, et il refonctionne maintenant.",
+                  "key": "Prétérit + moment précis (last night)",
+                  "alternatives": [
+                    "The ad server went down last night, and it is working again now."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l6-04",
+                  "en": "We have already launched the new banner, so the client can see it.",
+                  "fr": "Nous avons déjà lancé la nouvelle bannière, donc le client peut la voir.",
+                  "key": "already + present perfect simple"
+                },
+                {
+                  "id": "p1-s02-l6-05",
+                  "en": "I have been working on this bug since Monday, and I still haven't found the cause.",
+                  "fr": "Je travaille sur ce bug depuis lundi, et je n'ai toujours pas trouvé la cause.",
+                  "key": "since + continu"
+                },
+                {
+                  "id": "p1-s02-l6-06",
+                  "en": "She has already written three e-mails this morning.",
+                  "fr": "Elle a déjà écrit trois e-mails ce matin.",
+                  "key": "already + present perfect : période en cours"
+                },
+                {
+                  "id": "p1-s02-l6-07",
+                  "en": "When did you start working on the Safari bug?",
+                  "fr": "Quand as-tu commencé à travailler sur le bug Safari ?",
+                  "key": "Moment précis : prétérit",
+                  "alternatives": [
+                    "When did you begin working on the Safari bug?"
+                  ]
+                },
+                {
+                  "id": "p1-s02-l6-08",
+                  "en": "I haven't read the documentation yet, so I can't answer your question.",
+                  "fr": "Je n'ai pas encore lu la documentation, donc je ne peux pas répondre à ta question.",
+                  "key": "yet + négation : present perfect simple"
+                },
+                {
+                  "id": "p1-s02-l6-09",
+                  "en": "The traffic team has been testing the widget for two weeks, and it still works well.",
+                  "fr": "L'équipe trafic teste le widget depuis deux semaines, et il fonctionne toujours bien.",
+                  "key": "for + continu (team au singulier : has)"
+                },
+                {
+                  "id": "p1-s02-l6-10",
+                  "en": "I haven't finished my presentation yet, but I have already written the slides.",
+                  "fr": "Je n'ai pas encore fini ma présentation, mais j'ai déjà écrit les slides.",
+                  "key": "yet et already : present perfect simple"
+                },
+                {
+                  "id": "p1-s02-l6-11",
+                  "en": "I have already sent my accommodation details this week.",
+                  "fr": "J'ai déjà envoyé mes informations de logement cette semaine.",
+                  "key": "already + present perfect simple (pas de moment passé précis)"
+                },
+                {
+                  "id": "p1-s02-l6-12",
+                  "en": "I haven't finished the migration project yet.",
+                  "fr": "Je n'ai pas encore fini le projet de migration.",
+                  "key": "yet + négation : present perfect simple"
+                },
+                {
+                  "id": "p1-s02-l6-13",
+                  "en": "I have been learning English since November.",
+                  "fr": "J'apprends l'anglais depuis novembre.",
+                  "key": "since + continu",
+                  "alternatives": [
+                    "I've been learning English since November."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l6-14",
+                  "en": "I bought a new bike yesterday.",
+                  "fr": "J'ai acheté un nouveau vélo hier.",
+                  "key": "Prétérit + yesterday",
+                  "alternatives": [
+                    "I bought a new bicycle yesterday."
+                  ]
+                },
+                {
+                  "id": "p1-s02-l6-15",
+                  "en": "Have you sent the React documentation yet?",
+                  "fr": "As-tu déjà envoyé la documentation de React ?",
+                  "key": "yet en question : present perfect simple"
+                }
+              ]
             }
           ]
         }
